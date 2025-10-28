@@ -47,3 +47,23 @@ Route::put('/produk/update', function (Request $request) {
             <b>Harga:</b> Rp$hargaBaru <br> 
             <b>Kategori:</b> $kategoriBaru"; 
 });
+
+Route::get('/profil/{dimas}', function ($dimas) { 
+return "Halo, ini adalah profil milik: <b>$dimas</b>"; 
+}); 
+
+Route::get('/produk/{kategori}/{id}', function ($kategori, $id) { 
+return "Kategori: <b>$kategori</b> <br> ID Produk: <b>$id</b>"; 
+}); 
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+
+Route::get('/tiket/{tempat}/{harga}', function ($tempat, $harga) {
+    return view('tiket', [
+        'tempat' => $tempat,
+        'harga' => $harga
+    ]);
+});
